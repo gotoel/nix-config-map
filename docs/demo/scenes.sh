@@ -13,17 +13,18 @@ setup() {
 }
 
 scene_demo() {
-  move 1190 600
+  move 90 560
+  glide 6 600 0.3               # at the left edge; moving first makes the pointer show
   record demo
   sleep 0.7
-  glide 632 326 0.6           # down the column: each file lights up its wires
+  glide 632 326 0.6            # down the column: each file lights up its wires
   pointer_arc=0 pointer_overshoot=0 glide 628 616 1.5
-  glide 446 188 0.7 && click  # one PC, and everything it is made of
+  glide 1096 342 0.8 && click  # one program, traced back to flake.nix
   sleep 1.3
-  glide 1096 342 0.8 && click # one program, traced back to flake.nix
-  sleep 1.5
-  click                       # let go, and end where it began
-  glide 1190 600 0.6
+  glide 446 188 0.8 && click   # one PC, and everything it is made of
+  sleep 1.6
+  click                        # let go, and leave the way it came
+  pointer_arc=0.3 glide 6 600 0.6
   sleep 0.7
   stop
 }
