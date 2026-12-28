@@ -2,7 +2,7 @@
 
 Turns your NixOS config into an interactive wiring map. Point at or click a file to trace everything it pulls in and everything that leads to it.
 
-![The example map](preview.png)
+<img src="docs/demo.gif" alt="The pointer runs down a column and each file lights up its wires, then a program is traced back to flake.nix and a PC fans out to every file it pulls in">
 
 ## Make yours
 
