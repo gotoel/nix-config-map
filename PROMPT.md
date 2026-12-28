@@ -1,8 +1,8 @@
-# Instructions for Claude: map this NixOS config
+# Instructions for the AI: map this NixOS config
 
 Fill in the page in this repo with the user's NixOS config. The design is finished. **Your job is only the data.**
 
-The config is the folder Claude was started in, unless the user names another. "This repo" is the folder that holds this file.
+The config is the folder you were started in, unless the user names another. "This repo" is the folder that holds this file.
 
 ## Rules
 
@@ -14,13 +14,13 @@ The config is the folder Claude was started in, unless the user names another. "
 
 1. Create `my-map/` in this repo and copy `index.html` into it unchanged. If `my-map/data.js` already exists, this is an update: read it and keep its names and wording where they are still true.
 2. Read `data.js` in this repo. It is a made-up example that shows every field. Keep its shape and use none of its content.
-3. Read every file in the config that git tracks, plus new files git doesn't ignore. If it isn't a git repo, read all of its files. If there is no flake, set `entry` to `configuration.nix`.
+3. Read every file in the config that git tracks, plus new files git doesn't ignore. If it isn't a git repo, read all of its files. If there is no flake, put `configuration.nix` in the Entry column.
 4. Write `my-map/data.js`.
 5. Do the checks below, then give the user the page.
 
 ## The data
 
-**`columns`**: the wiring map. Use the example's six columns in the same order, leaving out any that would be empty: Sources, Entry, Systems, the system modules, the home modules, Programs and scripts. Name the module columns after the config's own folders.
+**`columns`**: use the example's six columns in the same order, leaving out any that would be empty: Sources, Entry, Systems, the system modules, the home modules, Programs and scripts. Name the module columns after the config's own folders.
 
 - **Keep it readable: about 40 entries at most in a column.** This matters most for how the page looks.
 - Give a folder one entry when its files belong together: one per program in `pkgs/`, one per script project, one per app in dotfiles such as `home/.config/<app>`. Never list a dotfile folder or script project file by file. Links to anything inside a folder go to that folder's entry.
@@ -34,11 +34,7 @@ The config is the folder Claude was started in, unless the user names another. "
 
 **`about`**: one short plain-English line for every entry except flake inputs, saying what it does for the user.
 
-**`files`**: every text file with its real line count (use `wc -l`), including the ones inside folders you grouped above. Leave out lock files, pictures and binaries.
-
-**`sections`**: the seven in the example, with the same titles, colours, icons and order. Leave out any that don't apply. Items are a few words each.
-
-**`flow`, `title`, `intro`, `note`, `date`, `start`**: `date` is today. `start` is a file with a handful of links in both directions. `note` can be empty.
+**`title`, `date`, `note`**: keep the example's title, but name `configuration.nix` if there is no flake. `date` is today. `note` can be empty.
 
 ## Privacy
 
@@ -48,11 +44,11 @@ Leave out passwords, keys, tokens, IP addresses, emails, usernames, hostnames, p
 
 - Every file and link in `my-map/data.js` exists in the config, apart from names changed for privacy.
 - `my-map/index.html` is identical to this repo's `index.html`.
-- The page's footer shows no "Problem:" message.
+- The line at the bottom of the page shows no "Problem:" message.
 - If you have a browser, open the page at desktop and phone width. Check that the lines draw, clicking a file works, and no column is far longer than the others.
 
 ## Give the user the page
 
-If you can publish artifacts, publish `my-map/index.html` and `my-map/data.js` together as a private one. If only one file is allowed, put the contents of `data.js` in place of its script tag in a copy. Otherwise, give the path to `my-map/index.html`, which opens in any browser.
+Give the full path to `my-map/index.html`, which opens in any browser. If you can publish private pages (Claude artifacts, for example), publish `my-map/index.html` and `my-map/data.js` together too. If only one file is allowed, put the contents of `data.js` in place of its script tag in a copy. Never publish it anywhere public.
 
 Then say what you grouped, renamed, left out or weren't sure about, and remind the user to look it over for private details before sharing it.

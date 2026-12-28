@@ -1,34 +1,8 @@
-// EXAMPLE DATA for a made-up config. PROMPT.md tells Claude how to replace it with yours.
+// EXAMPLE DATA for a made-up config. PROMPT.md tells the AI how to replace it with yours.
 window.CONFIG = {
   date: "1 January 2027",
-  title: "Anatomy of a NixOS config",
-  intro: "NixOS builds a whole PC from text files. This example config makes a desktop and a laptop.",
+  title: "Every import in the config, from flake.nix down",
   note: "This is example data.",
-  entry: "flake.nix",
-  flow: {
-    // two to four parts, named after the config's own top folders
-    parts: [["system", "Drivers, services, apps"], ["home", "The desktop: look, shortcuts, terminal"], ["pkgs", "Programs made or changed for it"]],
-    systems: "2 systems",
-    systemsNote: "A desktop and a laptop",
-  },
-  // color: blue | yellow | green | red.  icon: in | go | all | pick | make | set | keep
-  sections: [
-    { color: "blue", icon: "in", title: "Source", lead: "Where each source is used", boxes: [["flake.nix", ["nixpkgs", "home-manager"]], ["system/secure-boot.nix", ["lanzaboote"]], ["home/editor.nix", ["nixvim"]]] },
-    { color: "yellow", icon: "go", title: "Start", lead: "flake.nix builds two systems", boxes: [["Main PC", ["Daily desktop"]], ["Laptop", ["Same base, other parts"]]] },
-    { color: "green", icon: "all", title: "Shared", lead: "Both start from the same base", boxes: [["system/default.nix", ["start-up", "network and sound", "user account"]], ["home/default.nix", ["shell", "terminal", "look"]]] },
-    { color: "blue", icon: "pick", title: "Pick", lead: "Each system adds parts, one file per topic", boxes: [["Programs", ["apps", "gaming", "development"]], ["Devices", ["nvidia", "bluetooth", "power"]], ["Starting up", ["secure boot"]]] },
-    { color: "red", icon: "make", title: "Make", lead: "3 custom programs, handed out by pkgs/overlay.nix", boxes: [["Made for it", ["wallpaper switcher", "update"]], ["Changed", ["file manager"]]] },
-    { color: "yellow", icon: "set", title: "Tune", lead: "2 settings of its own let one file steer another", table: { head: ["Setting", "Filled in by", "Used by"], rows: [["monitors", "main PC, laptop", "desktop"], ["autostart", "apps, gaming", "desktop"]] } },
-    { color: "green", icon: "keep", title: "Update", lead: "The system changes only when asked to", boxes: [["nix flake update", ["Fetches new versions"]], ["nixos-rebuild switch", ["Builds the system and switches to it"]], ["Start menu", ["Earlier versions, to go back"]]] },
-  ],
-  // every file, with its line count: [path, lines]
-  files: [
-    ["flake.nix", 64], ["README.md", 80], ["docs/install.md", 120],
-    ["systems/main-pc/default.nix", 58], ["systems/main-pc/hardware.nix", 34], ["systems/laptop/default.nix", 49], ["systems/laptop/hardware.nix", 31],
-    ["system/default.nix", 140], ["system/apps.nix", 96], ["system/gaming.nix", 44], ["system/development.nix", 71], ["system/nvidia.nix", 27], ["system/bluetooth.nix", 15], ["system/power.nix", 38], ["system/secure-boot.nix", 22],
-    ["home/default.nix", 20], ["home/options.nix", 36], ["home/shell.nix", 88], ["home/terminal.nix", 42], ["home/look.nix", 61], ["home/desktop.nix", 154], ["home/editor.nix", 117],
-    ["pkgs/overlay.nix", 24], ["pkgs/wallpaper-switcher/default.nix", 28], ["pkgs/wallpaper-switcher/main.py", 210], ["pkgs/file-manager/default.nix", 19], ["pkgs/file-manager/sidebar.patch", 175], ["scripts/update.sh", 66],
-  ],
   // [column, [[group or "", [[id, short label], ...]], ...]].  Flake inputs use the id "in:name".
   columns: [
     ["Sources", [["", [["in:nixpkgs", "nixpkgs"], ["in:home-manager", "home-manager"], ["in:lanzaboote", "lanzaboote"], ["in:nixvim", "nixvim"]]]]],
@@ -50,8 +24,6 @@ window.CONFIG = {
   ],
   // files that link to nearly everything: their lines show only when chosen
   hubs: ["pkgs/overlay.nix"],
-  // the file that is chosen when the page opens
-  start: "system/development.nix",
   // one plain-English line for every file in columns (flake inputs do not need one)
   about: {
     "flake.nix": "The entry point. Names the systems and says where everything comes from",

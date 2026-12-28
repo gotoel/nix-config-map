@@ -1,30 +1,20 @@
 # NixOS config map
 
-Turns your NixOS config into an interactive page: how it fits together, every file by size, and a wiring map that shows what each file pulls in.
+Turns your NixOS config into an interactive wiring map. Point at or click a file to trace everything it pulls in and everything that leads to it.
 
-![The example page](preview.png)
+![The example map](preview.png)
 
 ## Make yours
 
-You need [Claude Code](https://claude.com/claude-code).
+Open any AI coding tool that can read files and run commands (Claude Code, Codex, Gemini CLI and so on) in your NixOS config folder, usually `/etc/nixos` or `~/nixos`. Paste this one line:
 
-1. Get this repo:
+```
+Clone https://github.com/gotoel/nix-config-map to ~/nix-config-map (if it's already there, git pull), then read ~/nix-config-map/PROMPT.md and follow it for the NixOS config in this folder.
+```
 
-   ```
-   git clone https://github.com/gotoel/nix-config-map ~/nix-config-map
-   ```
+Your map is saved in `~/nix-config-map/my-map/`. Open `index.html` there in any browser. Git ignores that folder, so your config isn't uploaded if you push this repo.
 
-2. Open a terminal in your NixOS config folder, usually `/etc/nixos` or `~/nixos`, and run `claude`.
-
-3. Paste this:
-
-   ```
-   Read ~/nix-config-map/PROMPT.md and follow it for the config in this folder.
-   ```
-
-Your page is saved in `~/nix-config-map/my-map/`. Git ignores that folder, so your config isn't uploaded if you push this repo.
-
-**To update it later**, do steps 2 and 3 again.
+**To update it later**, paste the same line again.
 
 **Before you share it**, look through the page for private details.
 
@@ -32,4 +22,4 @@ Your page is saved in `~/nix-config-map/my-map/`. Git ignores that folder, so yo
 
 - `index.html`: the design. It stays the same for everyone.
 - `data.js`: example data for a made-up config. Open `index.html` to see it.
-- `PROMPT.md`: tells Claude how to fill in your data.
+- `PROMPT.md`: tells the AI how to fill in your data.
