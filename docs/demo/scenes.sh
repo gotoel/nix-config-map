@@ -3,7 +3,7 @@
 screen=1280x720
 cursor=1
 formats=gif,mp4
-width=1280
+quality=100
 
 setup() {
   sed 's/<html lang="en"/& data-theme="dark"/; s/system-ui/Inter, &/; s/<style>/&html{scrollbar-width:none}/' ../../index.html > "$HOME/index.html"
