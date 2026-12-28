@@ -34,7 +34,7 @@ The config is the folder you were started in, unless the user names another. "Th
 
 **`about`**: one short plain-English line for every entry except flake inputs, saying what it does for the user.
 
-**`title`, `date`, `note`**: keep the example's title, but name `configuration.nix` if there is no flake. `date` is today. `note` can be empty.
+**`date`, `note`**: `date` is today. `note` can be empty.
 
 ## Privacy
 

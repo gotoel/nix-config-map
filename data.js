@@ -1,7 +1,6 @@
 // EXAMPLE DATA for a made-up config. PROMPT.md tells the AI how to replace it with yours.
 window.CONFIG = {
   date: "1 January 2027",
-  title: "Every import in the config, from flake.nix down",
   note: "This is example data.",
   // [column, [[group or "", [[id, short label], ...]], ...]].  Flake inputs use the id "in:name".
   columns: [
