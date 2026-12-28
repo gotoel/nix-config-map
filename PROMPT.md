@@ -2,12 +2,12 @@
 
 Fill in the page in this repo with the user's NixOS config. The design is finished. **Your job is only the data.**
 
-The config is the folder you were started in, unless the user names another. "This repo" is the folder that holds this file.
+The config is the folder the user names. If they name none, use the folder you were started in if it holds a NixOS config, then `/etc/nixos`, then `~/nixos`. If none of those has one, ask. "This repo" is the folder that holds this file.
 
 ## Rules
 
 - Never edit `index.html`, and never write your own page, styles or layout. If something looks wrong, fix the data.
-- Don't change the config, and don't rebuild anything.
+- **Only read the config.** Never create, change or delete anything inside its folder, not even temporary files, and don't rebuild anything. Everything you write goes in `my-map/` in this repo, or where the user asked.
 - Never open or print decrypted secrets.
 
 ## Steps
@@ -26,9 +26,11 @@ The config is the folder you were started in, unless the user names another. "Th
 - Give a folder one entry when its files belong together: one per program in `pkgs/`, one per script project, one per app in dotfiles such as `home/.config/<app>`. Never list a dotfile folder or script project file by file. Links to anything inside a folder go to that folder's entry.
 - Labels are short: drop the folder and `.nix`, so `system/audio.nix` is `audio`. Labels should stay under about 24 characters.
 - Sort entries into groups with plain names (Programs, Devices, Starting up). Subfolders usually make good groups.
-- Leave out lock files, licences, `.gitignore`, pictures and loose patches.
+- If one folder mixes systems and shared modules, sort its files by what they do, not by where they are. Loose dotfiles go with the home modules.
+- Files that nothing uses stay on the map, in a group called "Not used" at the end of their column.
+- Leave out lock files, licences, READMEs, `.gitignore`, pictures and loose patches.
 
-**`links`**: read them from the code: `imports`, `callPackage`, overlays, `import ./x`, `readFile`, dotfiles linked into place, and packages the config defines and uses. Don't guess. A flake input links to the file that uses it, or to `flake.nix` only if it is used nowhere else. Every id in `links` must also be in `columns`.
+**`links`**: read them from the code: `imports`, `callPackage`, overlays, `import ./x`, `readFile`, dotfiles linked into place, and packages the config defines and uses. Don't guess. A flake input links to the file that uses it, or to `flake.nix` only if it is used nowhere else. Links may run backwards, from a later column to an earlier one. If a helper function picks files by name (`mkSystem "laptop"` loading `machines/laptop.nix` and `users/me`), link each system to the files it gets, so that selecting a system shows all of its parts. Every id in `links` must also be in `columns`.
 
 **`hubs`**: files that link to nearly everything, usually the overlay. Not `flake.nix`.
 
@@ -38,7 +40,7 @@ The config is the folder you were started in, unless the user names another. "Th
 
 ## Privacy
 
-Leave out passwords, keys, tokens, IP addresses, emails, usernames, hostnames, people's names and serial numbers, in every field, including paths. Use general names such as `main-pc` and `laptop`. Change a path the same way everywhere it appears.
+Leave out passwords, keys, tokens, IP addresses, emails, usernames, hostnames, people's names and serial numbers, in every field, including paths. The names of systems in a flake are usually hostnames, so change them too. Use general names such as `main-pc` and `laptop`. Change a path the same way everywhere it appears.
 
 ## Checks
 
@@ -49,6 +51,8 @@ Leave out passwords, keys, tokens, IP addresses, emails, usernames, hostnames, p
 
 ## Give the user the page
 
-Give the full path to `my-map/index.html`, which opens in any browser. If you can publish private pages (Claude artifacts, for example), publish `my-map/index.html` and `my-map/data.js` together too. If only one file is allowed, put the contents of `data.js` in place of its script tag in a copy. Never publish it anywhere public.
+Give the full path to `my-map/index.html`, which opens in any browser. If you can publish private pages (Claude artifacts, for example), offer to, but don't do it unasked: `my-map/index.html` and `my-map/data.js` together, or a one-file copy (below) if only one file is allowed. Never publish it anywhere public.
+
+**One-file copy**, also for when the user asks for a single file: copy `my-map/index.html` and replace `<script src="data.js"></script>` with `<script>`, the contents of `my-map/data.js`, and `</script>`. Change nothing else. If the user asked you to delete a temporary folder, delete only the one you made, after checking that the copy opens.
 
 Then say what you grouped, renamed, left out or weren't sure about, and remind the user to look it over for private details before sharing it.

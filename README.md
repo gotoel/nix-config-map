@@ -6,15 +6,29 @@ Turns your NixOS config into an interactive wiring map. Point at or click a file
 
 ## Make yours
 
-Open any AI coding tool that can read files and run commands (Claude Code, Codex, Gemini CLI and so on) in your NixOS config folder, usually `/etc/nixos` or `~/nixos`. Paste this one line:
+Open any AI coding tool that can read files and run commands (Claude Code, Codex, Gemini CLI and so on). Any folder will do. Paste this, with your config's folder if it isn't `/etc/nixos`:
 
 ```
-Clone https://github.com/gotoel/nix-config-map to ~/nix-config-map (if it's already there, git pull), then read ~/nix-config-map/PROMPT.md and follow it for the NixOS config in this folder.
+Clone https://github.com/gotoel/nix-config-map to ~/nix-config-map (or git pull if it's there), then follow its PROMPT.md for my NixOS config in /etc/nixos. Only read my config, don't change or add anything there.
 ```
 
-Your map is saved in `~/nix-config-map/my-map/`. Open `index.html` there in any browser. Git ignores that folder, so your config isn't uploaded if you push this repo.
+Your map is saved in `~/nix-config-map/my-map/`. Open `index.html` there in any browser. Nothing is added to your config. Git ignores `my-map/`, so your map isn't uploaded if you push this repo.
 
-**To update it later**, paste the same line again.
+**To update it later**, paste the same thing again.
+
+### Other ways
+
+**Keep only the map.** Nothing else is left on your PC:
+
+```
+Clone https://github.com/gotoel/nix-config-map to a temporary folder and follow its PROMPT.md for my NixOS config in /etc/nixos. Only read my config. Save the finished map as one file, ~/nixos-map.html, then delete the temporary folder.
+```
+
+**Use a copy from Git.** The AI never opens your real config folder, so this works on any PC. It only sees what you've pushed:
+
+```
+Clone https://github.com/gotoel/nix-config-map and MY_CONFIG_REPO_URL side by side in a new folder, then follow nix-config-map's PROMPT.md for my config.
+```
 
 **Before you share it**, look through the page for private details.
 
